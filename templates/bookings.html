@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-primary is-bold mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.9)); border-radius: 0 0 30px 30px;">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="tag is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+                <i class="fas fa-calendar-alt mr-2"></i> Case Management
+            </p>
+            <h1 class="title is-1 has-text-white mb-4">
+                {% if user.role == 'lawyer' %}Consultation Requests{% else %}Your Bookings{% endif %}
+            </h1>
+            <p class="subtitle is-4 has-text-white-bis opacity-75">
+                {% if user.role == 'lawyer' %}Manage and respond to client inquiries.{% else %}Track the status of your legal consultations.{% endif %}
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if items %}
+    <div class="box p-0 overflow-hidden" style="border-radius: 20px; box-shadow: var(--shadow-md); border: none;">
+        <div class="table-container">
+            <table class="table is-fullwidth is-hoverable mb-0">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th class="py-4 px-5">ID</th>
+                        <th class="py-4">{% if user.role == 'lawyer' %}Client{% else %}Lawyer{% endif %}</th>
+                        <th class="py-4">Case Type</th>
+                        <th class="py-4">Status</th>
+                        <th class="py-4 px-5">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in items %}
+                    <tr>
+                        <td class="py-4 px-5 has-text-weight-bold">#{{ b.id }}</td>
+                        <td class="py-4">
+                            <div class="media is-vcentered">
+                                <div class="media-left">
+                                    <figure class="image is-32x32">
+                                        {% if user.role == 'lawyer' %}
+                                        <img class="is-rounded" src="https://ui-avatars.com/api/?name={{ b.user.name }}&background=random&size=64" alt="{{ b.user.name }}">
+                                        {% else %}
+                                        <img class="is-rounded" src="https://ui-avatars.com/api/?name={{ b.lawyer.user.name }}&background=1a237e&color=fff&size=64" alt="{{ b.lawyer.user.name }}">
+                                        {% endif %}
+                                    </figure>
+                                </div>
+                                <div class="media-content">
+                                    <p class="has-text-weight-semibold">
+                                        {% if user.role == 'lawyer' %}{{ b.user.name }}{% else %}{{ b.lawyer.user.name }}{% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4">
+                            <span class="tag is-light is-rounded">{{ b.case_type }}</span>
+                        </td>
+                        <td class="py-4">
+                            {% if b.status == 'pending' %}
+                                <span class="tag is-warning is-light"><i class="fas fa-clock mr-1"></i> Pending</span>
+                            {% elif b.status == 'accepted' %}
+                                <span class="tag is-info is-light"><i class="fas fa-check mr-1"></i> In Progress</span>
+                            {% elif b.status == 'completed' %}
+                                <span class="tag is-success is-light"><i class="fas fa-check-double mr-1"></i> Completed</span>
+                            {% else %}
+                                <span class="tag is-danger is-light"><i class="fas fa-times mr-1"></i> {{ b.status|capitalize }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="buttons">
+                                {% if user.role == 'lawyer' and b.status == 'pending' %}
+                                    <form method="post" action="{{ url_for('accept_booking', booking_id=b.id) }}">
+                                        <button class="button is-small is-success is-rounded hover-lift" type="submit">
+                                            <i class="fas fa-check mr-1"></i> Accept
+                                        </button>
+                                    </form>
+                                    <form method="post" action="{{ url_for('reject_booking', booking_id=b.id) }}">
+                                        <button class="button is-small is-danger is-outlined is-rounded hover-lift" type="submit">
+                                            <i class="fas fa-times mr-1"></i> Reject
+                                        </button>
+                                    </form>
+                                {% elif user.role == 'lawyer' and b.status == 'accepted' %}
+                                    <form method="post" action="{{ url_for('complete_booking', booking_id=b.id) }}">
+                                        <button class="button is-small is-primary is-rounded hover-lift" type="submit">
+                                            <i class="fas fa-flag-checkered mr-1"></i> Complete Case
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                                {% if user.role == 'user' and b.status == 'completed' %}
+                                    <button class="button is-small is-warning is-rounded hover-lift" onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                                        <i class="fas fa-star mr-1"></i> Rate Experience
+                                    </button>
+                                    <div class="box p-3 is-hidden mt-2" style="position: absolute; right: 20px; z-index: 100; width: 300px; box-shadow: var(--shadow-lg);">
+                                        <form method="post" action="{{ url_for('rate_lawyer', booking_id=b.id) }}">
+                                            <div class="field">
+                                                <label class="label is-size-7">Rating</label>
+                                                <div class="control">
+                                                    <div class="select is-small is-fullwidth">
+                                                        <select name="stars">
+                                                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                                            <option value="3">⭐⭐⭐ (3/5)</option>
+                                                            <option value="2">⭐⭐ (2/5)</option>
+                                                            <option value="1">⭐ (1/5)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="field">
+                                                <label class="label is-size-7">Feedback</label>
+                                                <div class="control">
+                                                    <textarea class="textarea is-small" name="feedback" placeholder="Share your experience..." rows="2"></textarea>
+                                                </div>
+                                            </div>
+                                            <button class="button is-small is-primary is-fullwidth" type="submit">Submit Review</button>
+                                        </form>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="box has-text-centered p-6" style="border-radius: 20px;">
+        <div class="icon-circle mb-4" style="background: rgba(26,35,126,0.1); color: var(--primary); margin: 0 auto;">
+            <i class="fas fa-calendar-minus fa-2x"></i>
+        </div>
+        <h3 class="title is-4">No Bookings Yet</h3>
+        <p class="hero-subtitle-soft">You don't have any consultation history or active requests.</p>
+        {% if user.role == 'user' %}
+        <a href="{{ url_for('lawyers') }}" class="button is-primary mt-4 hover-lift">
+            <i class="fas fa-search mr-2"></i> Find a Lawyer
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

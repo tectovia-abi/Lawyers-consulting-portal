@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="mb-5">
+    <p class="tag is-small is-outline-light mb-2">Admin space</p>
+    <h2 class="title">Users directory</h2>
+    <p class="hero-subtitle-soft is-size-7">
+      View all registered users, along with their roles and basic contact information.
+    </p>
+  </div>
+
+  <div class="box">
+    {% if users %}
+      <table class="table is-fullwidth is-striped is-hoverable is-size-7">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.id }}</td>
+              <td>{{ u.name }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.role|capitalize }}</td>
+              <td>{{ u.phone or "-" }}</td>
+              <td>
+                <span class="tag is-rounded is-size-7 {% if u.status == 'active' %}is-success is-light{% else %}is-light{% endif %}">
+                  {{ u.status|capitalize }}
+                </span>
+              </td>
+              <td>{{ u.created_at.strftime('%d %b %Y') if u.created_at }}</td>
+              <td>
+                <a class="button is-small is-light" href="{{ url_for('admin_edit_user', user_id=u.id) }}">Edit</a>
+                {% if u.status == 'active' %}
+                  <form method="post" action="{{ url_for('admin_deactivate_user', user_id=u.id) }}" style="display:inline">
+                    <button class="button is-small is-light" type="submit">Deactivate</button>
+                  </form>
+                {% else %}
+                  <form method="post" action="{{ url_for('admin_activate_user', user_id=u.id) }}" style="display:inline">
+                    <button class="button is-small is-light" type="submit">Activate</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="hero-subtitle-soft is-size-7">No users found.</p>
+    {% endif %}
+  </div>
+
+{% endblock %}
+

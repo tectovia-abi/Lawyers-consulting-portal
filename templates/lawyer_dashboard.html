@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="mb-6">
+    <div class="is-flex is-align-items-center mb-2">
+      <span class="tag is-info is-light mr-3">Professional Portal</span>
+      {% if user.lawyer_profile.verified_status == 'approved' %}
+        <span class="tag is-success is-light"><i class="fas fa-check-circle mr-1"></i> Verified</span>
+      {% else %}
+        <span class="tag is-warning is-light"><i class="fas fa-clock mr-1"></i> Pending Verification</span>
+      {% endif %}
+    </div>
+    <h2 class="title is-3">Legal Matters Overview</h2>
+    <p class="subtitle is-6 has-text-muted">Manage your client requests, track ongoing cases, and maintain your professional profile.</p>
+  </div>
+
+  <div class="columns is-multiline mb-5">
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 border-left-amber hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(255,111,0,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-amber);">
+          <i class="fas fa-envelope-open-text fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">New Requests</p>
+        <p class="title is-2">{{ pending }}</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 border-left-primary hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(26,35,126,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+          <i class="fas fa-spinner fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">In Progress</p>
+        <p class="title is-2">{{ accepted }}</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 border-left-teal hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(0,121,107,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-teal);">
+          <i class="fas fa-check-circle fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">Completed</p>
+        <p class="title is-2">{{ completed }}</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 border-left-purple hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(74,20,140,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-purple);">
+          <i class="fas fa-star fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">Avg Rating</p>
+        <p class="title is-2">{{ "%.1f"|format(user.lawyer_profile.rating_avg) }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="column is-12">
+      <div class="box">
+        <div class="is-flex is-justify-content-space-between is-align-items-center mb-5">
+          <h3 class="title is-5 mb-0">Recent Case Requests</h3>
+          <a href="{{ url_for('my_bookings') }}" class="button is-small is-text">Manage all requests</a>
+        </div>
+        
+        {% if recent %}
+          <div class="table-container">
+            <table class="table is-fullwidth is-hoverable">
+              <thead>
+                <tr>
+                  <th class="has-text-muted">ID</th>
+                  <th class="has-text-muted">Client Name</th>
+                  <th class="has-text-muted">Case Type</th>
+                  <th class="has-text-muted">Request Date</th>
+                  <th class="has-text-muted">Status</th>
+                  <th class="has-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in recent %}
+                  <tr>
+                    <td class="has-text-weight-bold">#{{ b.id }}</td>
+                    <td>
+                      <div class="is-flex is-align-items-center">
+                        <figure class="image is-24x24 mr-2">
+                          <img class="is-rounded" src="https://ui-avatars.com/api/?name={{ b.user.name }}&background=random" alt="Avatar">
+                        </figure>
+                        <span>{{ b.user.name }}</span>
+                      </div>
+                    </td>
+                    <td><span class="tag is-light">{{ b.case_type }}</span></td>
+                    <td class="is-size-7">{{ b.created_at.strftime('%d %b %Y') if b.created_at }}</td>
+                    <td>
+                      {% if b.status == 'pending' %}
+                        <span class="tag is-warning is-light">Pending</span>
+                      {% elif b.status == 'accepted' %}
+                        <span class="tag is-info is-light">Active</span>
+                      {% elif b.status == 'completed' %}
+                        <span class="tag is-success is-light">Completed</span>
+                      {% else %}
+                        <span class="tag is-danger is-light">{{ b.status|capitalize }}</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      <a href="{{ url_for('my_bookings') }}" class="button is-small is-primary is-outlined">
+                        Manage
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="has-text-centered py-6">
+            <div class="mb-4">
+              <i class="fas fa-inbox fa-3x has-text-grey-lighter"></i>
+            </div>
+            <p class="has-text-muted">No case requests at the moment.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .border-left-primary { border-left: 4px solid var(--primary); }
+    .border-left-teal { border-left: 4px solid var(--accent-teal); }
+    .border-left-amber { border-left: 4px solid var(--accent-amber); }
+    .border-left-purple { border-left: 4px solid var(--accent-purple); }
+    .table th { border-bottom-width: 1px !important; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .table td { vertical-align: middle !important; font-size: 0.9rem; }
+  </style>
+{% endblock %}
+

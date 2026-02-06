@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-primary is-bold mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; border-radius: 0 0 30px 30px;">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="tag is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+                <i class="fas fa-gavel mr-2"></i> Indian Legal Knowledge Base
+            </p>
+            <h1 class="title is-1 has-text-white mb-4">Search Indian Laws</h1>
+            <p class="subtitle is-4 has-text-white-bis opacity-75">Access IPC sections and legal provisions with ease.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Search Section -->
+    <div class="columns is-centered mb-6">
+        <div class="column is-8">
+            <div class="box p-5" style="border-radius: 20px; box-shadow: var(--shadow-lg); margin-top: -80px; position: relative; z-index: 10; background: white;">
+                <form method="get">
+                    <div class="field">
+                        <label class="label has-text-centered mb-4 is-size-5">Enter Keyword or IPC Section</label>
+                        <div class="field has-addons">
+                            <div class="control has-icons-left is-expanded">
+                                <input class="input is-large" type="text" name="q" value="{{ q }}" placeholder="e.g. 420, theft, trespass, murder" style="border-radius: 12px 0 0 12px;">
+                                <span class="icon is-left">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                            </div>
+                            <div class="control">
+                                <button class="button is-primary is-large" type="submit" style="border-radius: 0 12px 12px 0; padding: 0 40px;">Search</button>
+                            </div>
+                        </div>
+                        <p class="help has-text-centered mt-3 hero-subtitle-soft">Quick search through the Indian Penal Code (IPC)</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if results %}
+    <div class="mb-6">
+        <div class="is-flex is-vcentered is-justify-content-space-between mb-4">
+            <h2 class="title is-4 mb-0" style="color: var(--primary);">
+                Search Results <span class="tag is-primary is-light ml-2">{{ results|length }} found</span>
+            </h2>
+        </div>
+        <div class="columns is-multiline">
+            {% for law in results %}
+            <div class="column is-12">
+                <div class="box hover-lift p-5" style="border-left: 5px solid var(--primary); border-radius: 12px;">
+                    <div class="columns is-vcentered">
+                        <div class="column is-2">
+                            <span class="tag is-large is-primary is-light" style="font-weight: 700; width: 100%;">Section {{ law.section_number }}</span>
+                        </div>
+                        <div class="column is-7">
+                            <p class="is-size-5 has-text-weight-semibold mb-2" style="color: var(--text-main);">{{ law.description }}</p>
+                            <div class="tags">
+                                {% for kw in law.keywords.split(',') %}
+                                <span class="tag is-rounded is-light">{{ kw.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="column is-3 has-text-right">
+                            <a href="{{ url_for('lawyers') }}?specialization={{ law.keywords.split(',')[0].strip() }}" class="button is-small is-primary is-outlined is-rounded">Find Lawyers</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% elif q %}
+    <div class="box has-text-centered p-6 mb-6" style="border-radius: 20px;">
+        <div class="icon-circle mb-4" style="background: rgba(255,111,0,0.1); color: var(--accent-amber); margin: 0 auto;">
+            <i class="fas fa-search-minus fa-2x"></i>
+        </div>
+        <h3 class="title is-4">No Results Found</h3>
+        <p class="hero-subtitle-soft">We couldn't find any matching laws for "<strong>{{ q }}</strong>".</p>
+        <p class="hero-subtitle-soft mt-2">Try searching with a section number (e.g., 302) or a broader keyword (e.g., crime).</p>
+        <a href="{{ url_for('laws') }}" class="button is-light mt-4">Clear Search</a>
+    </div>
+    {% endif %}
+
+    <!-- Info Sections -->
+    <div class="columns mb-6">
+        <div class="column is-6">
+            <div class="box h-100 p-5" style="border-radius: 20px;">
+                <div class="media mb-4">
+                    <div class="media-left">
+                        <div class="icon-circle" style="background: rgba(26,35,126,0.1); color: var(--primary);">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="title is-4 mb-2" style="color: var(--primary);">Understanding the IPC</h3>
+                    </div>
+                </div>
+                <div class="content hero-subtitle-soft">
+                    <p>The <strong>Indian Penal Code</strong> is the main criminal code of India. It defines offences and prescribes punishments.</p>
+                    <p>Sections are numbered (e.g., Section 420 for cheating). Searching by section number pulls up the exact provision, while keywords help when you know the type of offence but not the section.</p>
+                    <div class="notification is-warning is-light p-3 is-size-7" style="border-radius: 10px;">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> 
+                        This tool is for general awareness only. It does not substitute professional legal advice.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column is-6">
+            <div class="box h-100 p-5" style="border-radius: 20px;">
+                <div class="media mb-4">
+                    <div class="media-left">
+                        <div class="icon-circle" style="background: rgba(0,121,107,0.1); color: var(--accent-teal);">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="title is-4 mb-2" style="color: var(--accent-teal);">How to Use</h3>
+                    </div>
+                </div>
+                <div class="content hero-subtitle-soft">
+                    <ul class="ml-0" style="list-style: none;">
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle mr-2" style="color: var(--accent-teal);"></i>
+                            <strong>Section Search:</strong> Enter numbers like 302 or 420.
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle mr-2" style="color: var(--accent-teal);"></i>
+                            <strong>Keyword Search:</strong> Use terms like theft, fraud, or assault.
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle mr-2" style="color: var(--accent-teal);"></i>
+                            <strong>Analyze:</strong> Read descriptions to understand the law's scope.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="box p-6 has-text-centered mb-6" style="border-radius: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white;">
+        <h2 class="title is-3 has-text-white mb-3">Need Legal Consultation?</h2>
+        <p class="subtitle is-5 has-text-white-bis mb-5 opacity-75">Our verified lawyers can help you interpret these laws and protect your rights.</p>
+        <div class="buttons is-centered">
+            <a href="{{ url_for('lawyers') }}" class="button is-white is-medium hover-lift" style="color: var(--primary);">
+                <i class="fas fa-search mr-2"></i> Find a Lawyer
+            </a>
+            <a href="{{ url_for('index') }}" class="button is-primary is-inverted is-outlined is-medium hover-lift">
+                Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

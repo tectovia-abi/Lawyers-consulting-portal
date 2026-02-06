@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lawyers Consulting Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* Professional modern palette */
+      :root {
+        --primary: #1a237e;
+        --primary-light: #3f51b5;
+        --primary-dark: #000051;
+        --accent-teal: #00796b;
+        --accent-amber: #ff6f00;
+        --accent-purple: #4a148c;
+        --bg-light: #f8f9fa;
+        --bg-white: #ffffff;
+        --text-main: #212121;
+        --text-muted: #757575;
+        --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+        --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+        --shadow-lg: 0 8px 24px rgba(26,35,126,0.12);
+        --transition: all 0.3s ease;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-light);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      .app-shell { flex: 1 0 auto; display: flex; flex-direction: column; }
+      .app-main { flex: 1; padding: 3rem 1.5rem; }
+      .app-main .container { max-width: 1200px; }
+
+      /* Navbar Improvements */
+      .navbar {
+        background: var(--bg-white);
+        box-shadow: var(--shadow-sm);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+      }
+      .navbar-brand-title { 
+        font-weight: 700; 
+        font-size: 1.25rem;
+        color: var(--primary) !important; 
+        letter-spacing: -0.02em;
+      }
+      .navbar-item {
+        font-weight: 500;
+        color: var(--text-main) !important;
+        transition: var(--transition);
+      }
+      .navbar-item:hover {
+        color: var(--primary-light) !important;
+        background-color: transparent !important;
+      }
+      .navbar-item.is-active {
+        color: var(--primary) !important;
+      }
+
+      .navbar-role-pill {
+        border-radius: 6px;
+        padding: 0.25rem 0.6rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--primary-light);
+        color: #fff;
+      }
+
+      /* Card Styling */
+      .layout-card {
+        background: var(--bg-white);
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid rgba(0,0,0,0.05);
+        padding: 2.5rem;
+        transition: var(--transition);
+      }
+
+      /* Buttons */
+      .button {
+        border-radius: 8px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .button.is-primary {
+        background-color: var(--primary);
+        border: none;
+      }
+      .button.is-primary:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--primary-dark);
+        color: #e0e0e0;
+        padding: 4rem 1.5rem 2rem;
+      }
+      .footer strong, .footer a { color: #fff; }
+      .footer a:hover { text-decoration: underline; }
+
+      /* Custom Utilities */
+      .text-primary { color: var(--primary); }
+      .bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: #fff !important;
+      }
+      .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Input styling */
+      .input, .textarea, .select select {
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        padding: 0.75rem 1rem;
+        box-shadow: none;
+      }
+      .input:focus, .textarea:focus, .select select:focus {
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .layout-card { padding: 1.5rem; }
+        .app-main { padding: 2rem 1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+          <div class="navbar-brand">
+            <a class="navbar-item" href="{{ url_for('index') }}">
+              <i class="fas fa-gavel fa-lg mr-2" style="color: var(--primary);"></i>
+              <span class="navbar-brand-title">ConsultLaw</span>
+            </a>
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <div id="mainNav" class="navbar-menu">
+            <div class="navbar-start ml-auto">
+              <a class="navbar-item" href="{{ url_for('index') }}">Home</a>
+              <a class="navbar-item" href="{{ url_for('lawyers') }}">Lawyers</a>
+              <a class="navbar-item" href="{{ url_for('laws') }}">Law Library</a>
+              <a class="navbar-item" href="{{ url_for('about') }}">About</a>
+            </div>
+
+            <div class="navbar-end">
+              <div class="navbar-item">
+                {% if user %}
+                  <div class="is-flex is-align-items-center">
+                    <div class="mr-4 has-text-right is-hidden-mobile">
+                      <p class="is-size-7 has-text-weight-bold" style="line-height: 1;">{{ user.name }}</p>
+                      <span class="navbar-role-pill">{{ user.role }}</span>
+                    </div>
+                    <div class="buttons">
+                      {% if user.role == 'user' %}
+                        <a class="button is-small is-primary" href="{{ url_for('user_dashboard') }}">Dashboard</a>
+                      {% elif user.role == 'lawyer' %}
+                        <a class="button is-small is-primary" href="{{ url_for('lawyer_dashboard') }}">Portal</a>
+                      {% elif user.role == 'admin' %}
+                        <a class="button is-small is-dark" href="{{ url_for('admin_dashboard') }}">Admin</a>
+                      {% endif %}
+                      <a class="button is-small is-light" href="{{ url_for('logout') }}">
+                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                      </a>
+                    </div>
+                  </div>
+                {% else %}
+                  <div class="buttons">
+                    <a class="button is-light" href="{{ url_for('login') }}">Log in</a>
+                    <a class="button is-primary" href="{{ url_for('register') }}">Join Now</a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="app-main mt-6">
+        <div class="container">
+          {% block hero %}{% endblock %}
+          
+          <div class="layout-card">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="mb-5">
+                  {% for category, message in messages %}
+                    <div class="notification is-{{ category if category != 'error' else 'danger' }} is-light">
+                      <button class="delete"></button>
+                      {{ message }}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <h3 class="title is-4 has-text-white mb-4">ConsultLaw</h3>
+            <p class="mb-4">Professional legal consulting simplified. Connect with top legal experts and access a comprehensive law library anytime, anywhere.</p>
+            <div class="buttons">
+              <a class="button is-small is-light is-outlined"><i class="fab fa-facebook-f"></i></a>
+              <a class="button is-small is-light is-outlined"><i class="fab fa-twitter"></i></a>
+              <a class="button is-small is-light is-outlined"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="column is-2 is-offset-1">
+            <h4 class="title is-6 has-text-white mb-3">Quick Links</h4>
+            <ul>
+              <li><a href="{{ url_for('index') }}">Home</a></li>
+              <li><a href="{{ url_for('lawyers') }}">Find a Lawyer</a></li>
+              <li><a href="{{ url_for('laws') }}">Law Library</a></li>
+              <li><a href="{{ url_for('about') }}">About Us</a></li>
+            </ul>
+          </div>
+          <div class="column is-2">
+            <h4 class="title is-6 has-text-white mb-3">Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="column is-3">
+            <h4 class="title is-6 has-text-white mb-3">Contact</h4>
+            <p class="is-size-7 mb-2"><i class="fas fa-envelope mr-2"></i> info@consultlaw.com</p>
+            <p class="is-size-7 mb-2"><i class="fas fa-phone mr-2"></i> +91 90000 00000</p>
+            <p class="is-size-7"><i class="fas fa-map-marker-alt mr-2"></i> 123 Legal Street, Justice Tower, New Delhi</p>
+          </div>
+        </div>
+        <hr style="background-color: rgba(255,255,255,0.1);">
+        <div class="content has-text-centered is-size-7">
+          <p>© {{ 2026 }} ConsultLaw. All rights reserved. Designed for excellence.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile navbar toggling
+      document.addEventListener('DOMContentLoaded', function () {
+        const burger = document.querySelector('.navbar-burger');
+        const menu = document.getElementById('mainNav');
+        if (burger && menu) {
+          burger.addEventListener('click', function () {
+            burger.classList.toggle('is-active');
+            menu.classList.toggle('is-active');
+          });
+        }
+
+        // Notification delete
+        (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+          const $notification = $delete.parentNode;
+          $delete.addEventListener('click', () => {
+            $notification.parentNode.removeChild($notification);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
+

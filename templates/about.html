@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-primary is-bold mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.9)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; border-radius: 0 0 30px 30px;">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="tag is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+                <i class="fas fa-info-circle mr-2"></i> About Our Platform
+            </p>
+            <h1 class="title is-1 has-text-white mb-4">Empowering Legal Access</h1>
+            <p class="subtitle is-4 has-text-white-bis opacity-75">Connecting citizens with verified legal expertise across India.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Mission Section with Visuals -->
+    <div class="columns is-vcentered mb-6 mt-6">
+        <div class="column is-6">
+            <div class="pr-5">
+                <p class="tag is-primary is-light mb-4">OUR MISSION</p>
+                <h2 class="title is-2 mb-5" style="color: var(--primary);">Democratizing Legal Support for Everyone</h2>
+                <p class="is-size-5 mb-5" style="color: var(--text-main); line-height: 1.8;">
+                    We believe that legal assistance should be a right, not a privilege. Our platform bridges the gap between complex legal systems and everyday citizens through <strong>transparency, technology, and trust</strong>.
+                </p>
+                <div class="columns is-mobile is-multiline">
+                    <div class="column is-half">
+                        <div class="is-flex is-vcentered mb-4">
+                            <div class="icon-circle is-small mr-3" style="background: rgba(0,121,107,0.1); color: var(--accent-teal);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="has-text-weight-semibold">Verified Professionals</span>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="is-flex is-vcentered mb-4">
+                            <div class="icon-circle is-small mr-3" style="background: rgba(255,111,0,0.1); color: var(--accent-amber);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="has-text-weight-semibold">Easy Law Search</span>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="is-flex is-vcentered">
+                            <div class="icon-circle is-small mr-3" style="background: rgba(74,20,140,0.1); color: var(--accent-purple);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="has-text-weight-semibold">Secure Bookings</span>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="is-flex is-vcentered">
+                            <div class="icon-circle is-small mr-3" style="background: rgba(26,35,126,0.1); color: var(--primary);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="has-text-weight-semibold">Real-time Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="buttons mt-6">
+                    <a href="{{ url_for('register') }}" class="button is-primary is-medium hover-lift px-6">Join Us Today</a>
+                    <a href="{{ url_for('laws') }}" class="button is-light is-medium hover-lift px-6">Explore Laws</a>
+                </div>
+            </div>
+        </div>
+        <div class="column is-6">
+            <div class="image-stack" style="position: relative; padding: 20px;">
+                <div class="box p-0 overflow-hidden" style="border-radius: 20px; box-shadow: var(--shadow-lg); transform: rotate(-2deg);">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Legal Mission" style="width: 100%; display: block;">
+                </div>
+                <div class="box p-4" style="position: absolute; bottom: -20px; left: -20px; width: 200px; border-radius: 15px; box-shadow: var(--shadow-lg); background: white; z-index: 2;">
+                    <div class="has-text-centered">
+                        <p class="title is-3 mb-0" style="color: var(--primary);">10k+</p>
+                        <p class="is-size-7 has-text-weight-bold has-text-grey">Trusted Users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Services Section -->
+    <div class="section-accent py-6 mb-6" style="border-radius: 30px; margin: 0 -20px;">
+        <div class="container px-4">
+            <div class="has-text-centered mb-6">
+                <p class="tag is-primary is-light mb-4">WHAT WE OFFER</p>
+                <h2 class="title is-2" style="color: var(--primary);">Comprehensive Legal Tools</h2>
+                <p class="subtitle hero-subtitle-soft mx-auto" style="max-width: 600px;">Everything you need to navigate the legal landscape in one unified platform.</p>
+            </div>
+
+            <div class="columns is-multiline">
+                <div class="column is-3">
+                    <div class="box has-text-centered h-100 hover-lift p-6" style="border-radius: 20px;">
+                        <div class="icon-circle mb-5" style="background: rgba(26,35,126,0.1); color: var(--primary); margin: 0 auto; width: 80px; height: 80px;">
+                            <i class="fas fa-search fa-2x"></i>
+                        </div>
+                        <h3 class="title is-5 mb-4">Law Search</h3>
+                        <p class="is-size-6 hero-subtitle-soft">Search IPC sections or keywords with clear descriptions and related terms for instant clarity.</p>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered h-100 hover-lift p-6" style="border-radius: 20px;">
+                        <div class="icon-circle mb-5" style="background: rgba(0,121,107,0.1); color: var(--accent-teal); margin: 0 auto; width: 80px; height: 80px;">
+                            <i class="fas fa-user-tie fa-2x"></i>
+                        </div>
+                        <h3 class="title is-5 mb-4">Verified Lawyers</h3>
+                        <p class="is-size-6 hero-subtitle-soft">Connect with admin-approved professionals, vetted for experience and specific expertise.</p>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered h-100 hover-lift p-6" style="border-radius: 20px;">
+                        <div class="icon-circle mb-5" style="background: rgba(255,111,0,0.1); color: var(--accent-amber); margin: 0 auto; width: 80px; height: 80px;">
+                            <i class="fas fa-calendar-check fa-2x"></i>
+                        </div>
+                        <h3 class="title is-5 mb-4">Consultation</h3>
+                        <p class="is-size-6 hero-subtitle-soft">Book and track legal consultations seamlessly through your dedicated client dashboard.</p>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered h-100 hover-lift p-6" style="border-radius: 20px;">
+                        <div class="icon-circle mb-5" style="background: rgba(74,20,140,0.1); color: var(--accent-purple); margin: 0 auto; width: 80px; height: 80px;">
+                            <i class="fas fa-star fa-2x"></i>
+                        </div>
+                        <h3 class="title is-5 mb-4">Secure Feedback</h3>
+                        <p class="is-size-6 hero-subtitle-soft">Read honest reviews and rate your experience to help maintain a high-quality community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stakeholders Section -->
+    <div class="mb-6 py-6">
+        <h2 class="title is-2 has-text-centered mb-6" style="color: var(--primary);">Built for the Legal Ecosystem</h2>
+        <div class="columns">
+            <div class="column is-4">
+                <div class="card p-5 h-100" style="border-radius: 20px; border: 1px solid #eee; box-shadow: var(--shadow-sm); transition: all 0.3s ease;">
+                    <div class="card-content">
+                        <div class="media mb-4">
+                            <div class="media-left">
+                                <div class="icon-circle" style="background: var(--primary); color: white;">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">For Citizens</p>
+                            </div>
+                        </div>
+                        <div class="content is-size-6 hero-subtitle-soft" style="line-height: 1.6;">
+                            Access legal information without the jargon. Find the right advocate for your needs and manage all your legal appointments in one secure place.
+                        </div>
+                        <hr>
+                        <ul class="is-size-7 has-text-weight-semibold" style="list-style: none; margin: 0; padding: 0;">
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Free Law Search</li>
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Direct Lawyer Booking</li>
+                            <li><i class="fas fa-check mr-2 has-text-success"></i> Case Status Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card p-5 h-100" style="border-radius: 20px; border: 1px solid #eee; box-shadow: var(--shadow-sm); transition: all 0.3s ease;">
+                    <div class="card-content">
+                        <div class="media mb-4">
+                            <div class="media-left">
+                                <div class="icon-circle" style="background: var(--accent-teal); color: white;">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">For Lawyers</p>
+                            </div>
+                        </div>
+                        <div class="content is-size-6 hero-subtitle-soft" style="line-height: 1.6;">
+                            Expand your digital presence and connect with clients who need your specific expertise. Manage your practice efficiently with our specialized tools.
+                        </div>
+                        <hr>
+                        <ul class="is-size-7 has-text-weight-semibold" style="list-style: none; margin: 0; padding: 0;">
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Professional Profile</li>
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Appointment Management</li>
+                            <li><i class="fas fa-check mr-2 has-text-success"></i> Practice Analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card p-5 h-100" style="border-radius: 20px; border: 1px solid #eee; box-shadow: var(--shadow-sm); transition: all 0.3s ease;">
+                    <div class="card-content">
+                        <div class="media mb-4">
+                            <div class="media-left">
+                                <div class="icon-circle" style="background: var(--accent-amber); color: white;">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">For Trust</p>
+                            </div>
+                        </div>
+                        <div class="content is-size-6 hero-subtitle-soft" style="line-height: 1.6;">
+                            Our administrative layer ensures platform integrity by vetting every professional and monitoring platform health for a safe user experience.
+                        </div>
+                        <hr>
+                        <ul class="is-size-7 has-text-weight-semibold" style="list-style: none; margin: 0; padding: 0;">
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Manual Vetting</li>
+                            <li class="mb-2"><i class="fas fa-check mr-2 has-text-success"></i> Content Moderation</li>
+                            <li><i class="fas fa-check mr-2 has-text-success"></i> Secure Data Policy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values & Contact Section -->
+    <div class="columns mb-6">
+        <div class="column is-7">
+            <div class="box h-100 p-6" style="border-radius: 30px;">
+                <h2 class="title is-3 mb-6" style="color: var(--primary);">Our Core Values</h2>
+                
+                <div class="media mb-6">
+                    <div class="media-left">
+                        <div class="icon-circle" style="background: rgba(0,121,107,0.1); color: var(--accent-teal);">
+                            <i class="fas fa-eye fa-lg"></i>
+                        </div>
+                    </div>
+                    <div class="media-content">
+                        <p class="title is-5 mb-2">Absolute Transparency</p>
+                        <p class="is-size-6 hero-subtitle-soft">We maintain clear verification processes and visible ratings to ensure every interaction is grounded in honesty.</p>
+                    </div>
+                </div>
+
+                <div class="media mb-6">
+                    <div class="media-left">
+                        <div class="icon-circle" style="background: rgba(255,111,0,0.1); color: var(--accent-amber);">
+                            <i class="fas fa-universal-access fa-lg"></i>
+                        </div>
+                    </div>
+                    <div class="media-content">
+                        <p class="title is-5 mb-2">Universal Accessibility</p>
+                        <p class="is-size-6 hero-subtitle-soft">Breaking down geographical and informational barriers to make legal help reachable for every citizen.</p>
+                    </div>
+                </div>
+
+                <div class="media">
+                    <div class="media-left">
+                        <div class="icon-circle" style="background: rgba(26,35,126,0.1); color: var(--primary);">
+                            <i class="fas fa-shield-alt fa-lg"></i>
+                        </div>
+                    </div>
+                    <div class="media-content">
+                        <p class="title is-5 mb-2">Unwavering Trust</p>
+                        <p class="is-size-6 hero-subtitle-soft">Building a reliable community through rigorous professional vetting and verified user feedback loops.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column is-5">
+            <div class="box h-100 p-6" style="border-radius: 30px; background: var(--primary); color: white; position: relative; overflow: hidden;">
+                <!-- Decorative background icon -->
+                <i class="fas fa-balance-scale" style="position: absolute; right: -20px; bottom: -20px; font-size: 15rem; opacity: 0.05; transform: rotate(-15deg);"></i>
+                
+                <h2 class="title is-3 mb-5 has-text-white">Get in Touch</h2>
+                <p class="is-size-5 mb-6 opacity-75">Have questions or need support? Our team is available 24/7 to help you navigate your legal journey.</p>
+                
+                <div class="field mb-5">
+                    <label class="label has-text-white-ter is-size-7 mb-2" style="text-transform: uppercase; letter-spacing: 1px;">Support Email</label>
+                    <div class="is-flex is-vcentered p-3" style="background: rgba(255,255,255,0.1); border-radius: 12px;">
+                        <i class="fas fa-envelope mr-4 fa-lg"></i>
+                        <span class="has-text-weight-bold is-size-5">support@lawyersportal.in</span>
+                    </div>
+                </div>
+
+                <div class="field mb-6">
+                    <label class="label has-text-white-ter is-size-7 mb-2" style="text-transform: uppercase; letter-spacing: 1px;">Helpline Number</label>
+                    <div class="is-flex is-vcentered p-3" style="background: rgba(255,255,255,0.1); border-radius: 12px;">
+                        <i class="fas fa-phone-alt mr-4 fa-lg"></i>
+                        <span class="has-text-weight-bold is-size-5">1800-LAW-PORTAL</span>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('index') }}" class="button is-white is-outlined is-fullwidth is-medium hover-lift" style="border-radius: 12px;">
+                    <i class="fas fa-arrow-left mr-3"></i> Return to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-primary is-bold mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2923216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; border-radius: 0 0 30px 30px;">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="tag is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+                <i class="fas fa-user-tie mr-2"></i> Verified Legal Professionals
+            </p>
+            <h1 class="title is-1 has-text-white mb-4">Find Your Lawyer</h1>
+            <p class="subtitle is-4 has-text-white-bis opacity-75">Connect with expert lawyers specialized in Indian Law.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Filters Section -->
+    <div class="columns is-centered mb-6">
+        <div class="column is-10">
+            <div class="box p-5" style="border-radius: 20px; box-shadow: var(--shadow-lg); margin-top: -80px; position: relative; z-index: 10; background: white;">
+                <form method="get">
+                    <div class="columns is-vcentered">
+                        <div class="column is-4">
+                            <div class="field">
+                                <label class="label is-size-7 mb-1">Search by Name/Keyword</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" name="q" value="{{ q }}" placeholder="e.g. Sharma, Criminal Law">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="field">
+                                <label class="label is-size-7 mb-1">Specialization</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" name="specialization" value="{{ specialization }}" placeholder="e.g. Civil, Divorce">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-briefcase"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <label class="label is-size-7 mb-1">&nbsp;</label>
+                            <button class="button is-primary is-fullwidth hover-lift" type="submit">
+                                <i class="fas fa-filter mr-2"></i> Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lawyer Results -->
+    {% if items %}
+    <div class="is-flex is-vcentered is-justify-content-space-between mb-5">
+        <h2 class="title is-4 mb-0" style="color: var(--primary);">
+            Available Lawyers <span class="tag is-primary is-light ml-2">{{ items|length }} results</span>
+        </h2>
+    </div>
+
+    <div class="columns is-multiline mb-6">
+        {% for l in items %}
+        <div class="column is-4">
+            <div class="card hover-lift h-100" style="border-radius: 20px; border: none; box-shadow: var(--shadow-sm); overflow: hidden;">
+                <div class="card-content p-5">
+                    <div class="media mb-4">
+                        <div class="media-left">
+                            <figure class="image is-64x64">
+                                <img class="is-rounded" src="https://ui-avatars.com/api/?name={{ l.user.name }}&background=1a237e&color=fff&bold=true&size=128" alt="{{ l.user.name }}">
+                            </figure>
+                        </div>
+                        <div class="media-content">
+                            <div class="is-flex is-vcentered is-justify-content-space-between">
+                                <p class="title is-5 mb-1" style="color: var(--primary);">{{ l.user.name }}</p>
+                                <span class="tag is-rounded is-size-7 {% if l.verified_status == 'approved' %}is-success is-light{% elif l.verified_status == 'pending' %}is-warning is-light{% else %}is-danger is-light{% endif %}">
+                                    <i class="fas {% if l.verified_status == 'approved' %}fa-check-circle{% else %}fa-clock{% endif %} mr-1"></i>
+                                    {{ l.verified_status|capitalize }}
+                                </span>
+                            </div>
+                            <p class="subtitle is-7 mb-0">{{ l.specialization }} • {{ l.experience_years }} Years Exp.</p>
+                        </div>
+                    </div>
+
+                    <div class="is-flex is-vcentered mb-3">
+                        <div class="has-text-warning mr-2">
+                            {% for i in range(5) %}
+                                <i class="{% if i < l.rating_avg|int %}fas{% else %}far{% endif %} fa-star is-size-7"></i>
+                            {% endfor %}
+                        </div>
+                        <span class="is-size-7 has-text-weight-bold" style="color: var(--text-main);">{{ "%.1f"|format(l.rating_avg) }}</span>
+                        <span class="is-size-7 hero-subtitle-soft ml-1">({{ l.rating_count }} reviews)</span>
+                    </div>
+
+                    {% if l.bio %}
+                    <p class="is-size-7 hero-subtitle-soft mb-4" style="min-height: 4.5em;">
+                        {{ l.bio[:140] }}{% if l.bio|length > 140 %}...{% endif %}
+                    </p>
+                    {% endif %}
+
+                    <div class="pt-4 mt-auto" style="border-top: 1px solid #f0f0f0;">
+                        {% if user and user.role == 'user' and l.verified_status == 'approved' %}
+                            <a class="button is-primary is-fullwidth is-rounded hover-lift" href="{{ url_for('booking_new', lawyer_id=l.id) }}">
+                                <i class="fas fa-calendar-alt mr-2"></i> Book Consultation
+                            </a>
+                        {% elif user and user.role == 'user' and l.verified_status != 'approved' %}
+                            <button class="button is-light is-fullwidth is-rounded" disabled>
+                                <i class="fas fa-lock mr-2"></i> Pending Approval
+                            </button>
+                        {% elif user and user.role != 'user' %}
+                            <p class="has-text-centered is-size-7 hero-subtitle-soft">Available for Clients</p>
+                        {% else %}
+                            <a class="button is-link is-light is-fullwidth is-rounded hover-lift" href="{{ url_for('login') }}">
+                                <i class="fas fa-sign-in-alt mr-2"></i> Login to Book
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="box has-text-centered p-6 mb-6" style="border-radius: 20px;">
+        <div class="icon-circle mb-4" style="background: rgba(26,35,126,0.1); color: var(--primary); margin: 0 auto;">
+            <i class="fas fa-user-slash fa-2x"></i>
+        </div>
+        <h3 class="title is-4">No Lawyers Found</h3>
+        <p class="hero-subtitle-soft">We couldn't find any lawyers matching your current search criteria.</p>
+        <p class="hero-subtitle-soft mt-2">Try using broader keywords or removing some filters.</p>
+        <a href="{{ url_for('lawyers') }}" class="button is-light mt-4">Clear All Filters</a>
+    </div>
+    {% endif %}
+
+    <!-- Why Choose Our Lawyers -->
+    <div class="section-accent mb-6 p-6" style="border-radius: 20px;">
+        <h2 class="title is-3 has-text-centered mb-6" style="color: var(--primary);">Trust & Security</h2>
+        <div class="columns">
+            <div class="column is-4">
+                <div class="has-text-centered">
+                    <div class="icon-circle mb-4" style="background: rgba(0,121,107,0.1); color: var(--accent-teal); margin: 0 auto;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h4 class="title is-5">Vetted Profiles</h4>
+                    <p class="is-size-7 hero-subtitle-soft">Every lawyer undergoes a rigorous background check and verification by our admin team.</p>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="has-text-centered">
+                    <div class="icon-circle mb-4" style="background: rgba(255,111,0,0.1); color: var(--accent-amber); margin: 0 auto;">
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h4 class="title is-5">Genuine Reviews</h4>
+                    <p class="is-size-7 hero-subtitle-soft">Ratings and feedback are only accepted from clients who have completed a consultation.</p>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="has-text-centered">
+                    <div class="icon-circle mb-4" style="background: rgba(26,35,126,0.1); color: var(--primary); margin: 0 auto;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="title is-5">Secure Platform</h4>
+                    <p class="is-size-7 hero-subtitle-soft">Your data and consultation requests are handled with the highest level of security.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

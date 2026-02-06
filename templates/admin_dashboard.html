@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-primary is-bold mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.9)); border-radius: 0 0 30px 30px;">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="tag is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+                <i class="fas fa-shield-alt mr-2"></i> Administrative Control
+            </p>
+            <h1 class="title is-1 has-text-white mb-4">Admin Command Center</h1>
+            <p class="subtitle is-4 has-text-white-bis opacity-75">Oversee platform activity and manage professional verifications.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Stats Row -->
+    <div class="columns is-multiline mb-6">
+        <div class="column is-3">
+            <div class="box has-text-centered p-5 hover-lift" style="border-radius: 20px;">
+                <div class="icon-circle mb-3" style="background: rgba(26,35,126,0.1); color: var(--primary); margin: 0 auto;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <p class="title is-3 mb-1" style="color: var(--primary);">{{ users_count }}</p>
+                <p class="is-size-7 has-text-weight-bold has-text-grey">Total Users</p>
+                <p class="is-size-7 hero-subtitle-soft">Registered citizens</p>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="box has-text-centered p-5 hover-lift" style="border-radius: 20px;">
+                <div class="icon-circle mb-3" style="background: rgba(255,111,0,0.1); color: var(--accent-amber); margin: 0 auto;">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <p class="title is-3 mb-1" style="color: var(--accent-amber);">{{ lawyers_pending }}</p>
+                <p class="is-size-7 has-text-weight-bold has-text-grey">Lawyers Pending</p>
+                <p class="is-size-7 hero-subtitle-soft">Waiting for verification</p>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="box has-text-centered p-5 hover-lift" style="border-radius: 20px;">
+                <div class="icon-circle mb-3" style="background: rgba(0,121,107,0.1); color: var(--accent-teal); margin: 0 auto;">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <p class="title is-3 mb-1" style="color: var(--accent-teal);">{{ lawyers_approved }}</p>
+                <p class="is-size-7 has-text-weight-bold has-text-grey">Lawyers Approved</p>
+                <p class="is-size-7 hero-subtitle-soft">Verified professionals</p>
+            </div>
+        </div>
+        <div class="column is-3">
+            <div class="box has-text-centered p-5 hover-lift" style="border-radius: 20px;">
+                <div class="icon-circle mb-3" style="background: rgba(74,20,140,0.1); color: var(--accent-purple); margin: 0 auto;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <p class="title is-3 mb-1" style="color: var(--accent-purple);">{{ bookings_total }}</p>
+                <p class="is-size-7 has-text-weight-bold has-text-grey">Total Bookings</p>
+                <p class="is-size-7 hero-subtitle-soft">Portal consultations</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="columns">
+        <!-- Quick Actions -->
+        <div class="column is-6">
+            <div class="box h-100 p-5" style="border-radius: 20px;">
+                <h3 class="title is-4 mb-4" style="color: var(--primary);">
+                    <i class="fas fa-bolt mr-2"></i> Quick Admin Actions
+                </h3>
+                <div class="buttons">
+                    <a class="button is-primary is-medium is-fullwidth hover-lift mb-3" href="{{ url_for('admin_lawyers') }}" style="justify-content: flex-start;">
+                        <span class="icon mr-2"><i class="fas fa-user-edit"></i></span>
+                        <span>Review Pending Lawyers</span>
+                        <span class="tag is-white ml-auto" style="color: var(--primary);">{{ lawyers_pending }}</span>
+                    </a>
+                    <a class="button is-light is-medium is-fullwidth hover-lift" href="{{ url_for('admin_users') }}" style="justify-content: flex-start;">
+                        <span class="icon mr-2"><i class="fas fa-address-book"></i></span>
+                        <span>Manage Users Directory</span>
+                    </a>
+                </div>
+                <p class="is-size-7 hero-subtitle-soft mt-4">
+                    <i class="fas fa-info-circle mr-1"></i> Use these tools to maintain platform integrity and user data accuracy.
+                </p>
+            </div>
+        </div>
+
+        <!-- Admin Checklist -->
+        <div class="column is-6">
+            <div class="box h-100 p-5" style="border-radius: 20px; background: #f8f9fa;">
+                <h3 class="title is-4 mb-4" style="color: var(--primary);">
+                    <i class="fas fa-clipboard-list mr-2"></i> Admin Checklist
+                </h3>
+                <div class="content hero-subtitle-soft">
+                    <div class="media mb-4">
+                        <div class="media-left">
+                            <i class="fas fa-check-circle has-text-success"></i>
+                        </div>
+                        <div class="media-content">
+                            <p class="is-size-6"><strong>Verify Registrations:</strong> Approve or reject new lawyer applications promptly.</p>
+                        </div>
+                    </div>
+                    <div class="media mb-4">
+                        <div class="media-left">
+                            <i class="fas fa-check-circle has-text-success"></i>
+                        </div>
+                        <div class="media-content">
+                            <p class="is-size-6"><strong>Monitor Activity:</strong> Track booking volumes and ensure platform stability.</p>
+                        </div>
+                    </div>
+                    <div class="media">
+                        <div class="media-left">
+                            <i class="fas fa-check-circle has-text-success"></i>
+                        </div>
+                        <div class="media-content">
+                            <p class="is-size-6"><strong>Security Audit:</strong> Deactivate or update accounts if any misuse is detected.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

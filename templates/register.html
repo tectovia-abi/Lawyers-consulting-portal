@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="columns is-centered py-6">
+    <div class="column is-8-tablet is-7-desktop is-6-widescreen">
+        <div class="box p-6" style="border-radius: 24px; box-shadow: var(--shadow-lg);">
+            <div class="has-text-centered mb-6">
+                <div class="icon-circle mb-4" style="background: rgba(0,121,107,0.1); color: var(--accent-teal); margin: 0 auto;">
+                    <i class="fas fa-user-plus fa-lg"></i>
+                </div>
+                <h2 class="title is-2" style="color: var(--primary);">Join Our Community</h2>
+                <p class="subtitle is-6 hero-subtitle-soft">Create your account to access professional legal services</p>
+            </div>
+
+            <form method="post">
+                <!-- Role Selection -->
+                <div class="field mb-5">
+                    <label class="label is-size-7">I am joining as a:</label>
+                    <div class="control has-text-centered">
+                        <div class="select is-fullwidth is-medium">
+                            <select name="role" style="border-radius: 12px;">
+                                <option value="user">Client (Seeking Legal Help)</option>
+                                <option value="lawyer">Lawyer (Legal Professional)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5" style="background-color: #f0f0f0;">
+
+                <div class="columns is-multiline">
+                    <!-- Basic Information -->
+                    <div class="column is-12 mb-2">
+                        <h3 class="title is-5" style="color: var(--primary);">Personal Details</h3>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Full Name</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="name" required placeholder="John Doe">
+                                <span class="icon is-left">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Email Address</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="email" name="email" required placeholder="john@example.com">
+                                <span class="icon is-left">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Mobile Number</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="phone" placeholder="+91 XXXXX XXXXX">
+                                <span class="icon is-left">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Address</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="address" placeholder="City, State">
+                                <span class="icon is-left">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Section -->
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Password</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="password" name="password" required placeholder="••••••••">
+                                <span class="icon is-left">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Confirm Password</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="password" name="confirm_password" required placeholder="••••••••">
+                                <span class="icon is-left">
+                                    <i class="fas fa-shield-alt"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lawyer Specific Information -->
+                    <div class="column is-12 mt-4 mb-2 lawyer-fields">
+                        <div class="notification is-info is-light p-4" style="border-radius: 12px; border-left: 5px solid var(--primary-light);">
+                            <h3 class="title is-5 mb-2" style="color: var(--primary);">Lawyer Professional Details</h3>
+                            <p class="is-size-7 mb-0 opacity-75">Only required if you are registering as a Lawyer. These details will be verified by our administrators.</p>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Specialization</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="specialization" placeholder="e.g. Criminal, Civil">
+                                <span class="icon is-left">
+                                    <i class="fas fa-briefcase"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Experience (Years)</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="number" name="experience_years" min="0" value="0">
+                                <span class="icon is-left">
+                                    <i class="fas fa-history"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Bar Council ID</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="bar_council_id" placeholder="BCI/XXXX/XXXX">
+                                <span class="icon is-left">
+                                    <i class="fas fa-id-card"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label is-size-7">Office Address</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" name="office_address" placeholder="Firm or Office location">
+                                <span class="icon is-left">
+                                    <i class="fas fa-building"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field mt-6">
+                    <button class="button is-primary is-medium is-fullwidth hover-lift" type="submit" style="border-radius: 12px; font-weight: 600;">
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="has-text-centered mt-4">
+                    <p class="is-size-7 hero-subtitle-soft">
+                        Already have an account? 
+                        <a href="{{ url_for('login') }}" class="has-text-weight-semibold" style="color: var(--primary);">Sign In Instead</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="has-text-centered mt-5">
+            <a href="{{ url_for('index') }}" class="button is-light is-small is-rounded is-inverted">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="mb-6">
+    <div class="is-flex is-align-items-center mb-2">
+      <span class="tag is-primary is-light mr-3">User Dashboard</span>
+      <span class="has-text-muted is-size-7">Member since {{ user.created_at.strftime('%B %Y') if user.created_at else 'N/A' }}</span>
+    </div>
+    <h2 class="title is-3">Welcome back, {{ user.name }}</h2>
+    <p class="subtitle is-6 has-text-muted">Manage your legal consultations and track case progress from your personalized workspace.</p>
+  </div>
+
+  <div class="columns is-multiline mb-5">
+    <div class="column is-4">
+      <div class="box has-text-centered py-5 border-left-primary hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(26,35,126,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+          <i class="fas fa-briefcase fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">Active Consultations</p>
+        <p class="title is-2">{{ active }}</p>
+      </div>
+    </div>
+    <div class="column is-4">
+      <div class="box has-text-centered py-5 border-left-teal hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 48px; height: 48px; background: rgba(0,121,107,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-teal);">
+          <i class="fas fa-check-double fa-lg"></i>
+        </div>
+        <p class="heading has-text-muted mb-1">Completed Matters</p>
+        <p class="title is-2">{{ completed }}</p>
+      </div>
+    </div>
+    <div class="column is-4">
+      <div class="box py-5 hover-lift">
+        <p class="heading has-text-muted mb-4 px-3">Quick Actions</p>
+        <div class="buttons px-3">
+          <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('lawyers') }}">
+            <i class="fas fa-user-plus mr-2"></i> Book New Lawyer
+          </a>
+          <a class="button is-light is-fullwidth" href="{{ url_for('laws') }}">
+            <i class="fas fa-search mr-2"></i> Search Law Library
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="column is-12">
+      <div class="box">
+        <div class="is-flex is-justify-content-space-between is-align-items-center mb-5">
+          <h3 class="title is-5 mb-0">Recent Activity</h3>
+          <a href="{{ url_for('my_bookings') }}" class="button is-small is-text">View all bookings</a>
+        </div>
+        
+        {% if recent %}
+          <div class="table-container">
+            <table class="table is-fullwidth is-hoverable">
+              <thead>
+                <tr>
+                  <th class="has-text-muted">ID</th>
+                  <th class="has-text-muted">Legal Expert</th>
+                  <th class="has-text-muted">Specialization</th>
+                  <th class="has-text-muted">Status</th>
+                  <th class="has-text-muted">Request Date</th>
+                  <th class="has-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in recent %}
+                  <tr>
+                    <td class="has-text-weight-bold">#{{ b.id }}</td>
+                    <td>
+                      <div class="is-flex is-align-items-center">
+                        <figure class="image is-24x24 mr-2">
+                          <img class="is-rounded" src="https://ui-avatars.com/api/?name={{ b.lawyer.user.name }}&background=random" alt="Avatar">
+                        </figure>
+                        <span>{{ b.lawyer.user.name }}</span>
+                      </div>
+                    </td>
+                    <td><span class="tag is-light">{{ b.case_type }}</span></td>
+                    <td>
+                      {% if b.status == 'pending' %}
+                        <span class="tag is-warning is-light">Pending</span>
+                      {% elif b.status == 'accepted' %}
+                        <span class="tag is-info is-light">In Progress</span>
+                      {% elif b.status == 'completed' %}
+                        <span class="tag is-success is-light">Completed</span>
+                      {% else %}
+                        <span class="tag is-danger is-light">{{ b.status|capitalize }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="is-size-7">{{ b.created_at.strftime('%d %b %Y') if b.created_at }}</td>
+                    <td>
+                      <a href="{{ url_for('my_bookings') }}" class="button is-small is-light">Details</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="has-text-centered py-6">
+            <div class="mb-4">
+              <i class="fas fa-folder-open fa-3x has-text-grey-lighter"></i>
+            </div>
+            <p class="has-text-muted">No recent activity found.</p>
+            <a href="{{ url_for('lawyers') }}" class="button is-primary is-outlined mt-4">Start your first consultation</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .border-left-primary { border-left: 4px solid var(--primary); }
+    .border-left-teal { border-left: 4px solid var(--accent-teal); }
+    .table th { border-bottom-width: 1px !important; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .table td { vertical-align: middle !important; font-size: 0.9rem; }
+  </style>
+{% endblock %}
+

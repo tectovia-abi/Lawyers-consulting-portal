@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="title">Book Lawyer</h2>
+  <div class="box">
+    <p><strong>Selected Lawyer:</strong> {{ lawyer.user.name }} • {{ lawyer.specialization }} • {{ lawyer.experience_years }} yrs</p>
+    <p>Rating: {{ "%.1f"|format(lawyer.rating_avg) }} ({{ lawyer.rating_count }})</p>
+  </div>
+  <form method="post" action="{{ url_for('create_booking') }}">
+    <input type="hidden" name="lawyer_id" value="{{ lawyer.id }}">
+    <div class="field">
+      <label class="label">Case Type</label>
+      <input class="input" type="text" name="case_type" required>
+    </div>
+    <div class="field">
+      <label class="label">Case Description</label>
+      <textarea class="textarea" name="description" required></textarea>
+    </div>
+    <button class="button is-primary" type="submit">Submit Booking</button>
+  </form>
+{% endblock %}
+

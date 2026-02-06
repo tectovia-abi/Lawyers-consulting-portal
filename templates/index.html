@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero is-medium mb-6" style="background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(26, 35, 126, 0.85)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; border-radius: 20px; overflow: hidden; color: white;">
+  <div class="hero-body has-text-centered">
+    <div class="container">
+      <p class="tag is-primary is-light mb-4" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4);">
+        <i class="fas fa-shield-alt mr-2"></i> Trusted by 10,000+ Clients & Lawyers
+      </p>
+      <h1 class="title is-1 mb-5 has-text-white">
+        Legal Expertise at Your Fingertips
+      </h1>
+      <p class="subtitle is-4 mb-6 has-text-grey-light">
+        ConsultLaw simplifies access to justice. Find verified legal experts, <br class="is-hidden-mobile"> 
+        search the law library, and manage your cases seamlessly.
+      </p>
+      <div class="buttons is-centered">
+        <a class="button is-primary is-large px-6" href="{{ url_for('lawyers') }}">
+          <i class="fas fa-search mr-2"></i> Find a Lawyer
+        </a>
+        <a class="button is-white is-outlined is-large px-6" href="{{ url_for('laws') }}">
+          <i class="fas fa-book mr-2"></i> Explore Laws
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+  <!-- Stats Section -->
+  <div class="columns is-multiline mb-6">
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 50px; height: 50px; background: rgba(26,35,126,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+          <i class="fas fa-user-tie fa-lg"></i>
+        </div>
+        <h3 class="title is-4 mb-1">500+</h3>
+        <p class="heading">Verified Lawyers</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 50px; height: 50px; background: rgba(0,121,107,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-teal);">
+          <i class="fas fa-check-circle fa-lg"></i>
+        </div>
+        <h3 class="title is-4 mb-1">2k+</h3>
+        <p class="heading">Cases Resolved</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 50px; height: 50px; background: rgba(255,111,0,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-amber);">
+          <i class="fas fa-star fa-lg"></i>
+        </div>
+        <h3 class="title is-4 mb-1">4.8/5</h3>
+        <p class="heading">Client Rating</p>
+      </div>
+    </div>
+    <div class="column is-3">
+      <div class="box has-text-centered py-5 hover-lift">
+        <div class="icon-circle mb-3 mx-auto" style="width: 50px; height: 50px; background: rgba(74,20,140,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-purple);">
+          <i class="fas fa-book-open fa-lg"></i>
+        </div>
+        <h3 class="title is-4 mb-1">10k+</h3>
+        <p class="heading">Law Sections</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="mb-6 py-6">
+    <div class="has-text-centered mb-6">
+      <p class="tag is-primary is-light mb-4">PLATFORM HIGHLIGHTS</p>
+      <h2 class="title is-2" style="color: var(--primary);">Why Choose Lawyers Portal?</h2>
+      <p class="subtitle is-5 hero-subtitle-soft mx-auto" style="max-width: 700px;">Empowering you with a modern legal infrastructure built on reliability and ease of use.</p>
+    </div>
+    <div class="columns is-multiline">
+      <div class="column is-4">
+        <div class="box h-100 p-6 hover-lift" style="border-radius: 20px;">
+          <div class="icon mb-5" style="color: var(--primary);">
+            <i class="fas fa-balance-scale fa-3x"></i>
+          </div>
+          <h3 class="title is-4 mb-4">Law Library</h3>
+          <p class="is-size-6 hero-subtitle-soft mb-5">Access an extensive database of Indian laws, including IPC sections, simplified for your understanding with cross-references.</p>
+          <a href="{{ url_for('laws') }}" class="button is-text px-0 has-text-weight-bold" style="color: var(--primary);">
+            Browse Library <i class="fas fa-arrow-right ml-2 is-size-7"></i>
+          </a>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box h-100 p-6 hover-lift" style="border-radius: 20px;">
+          <div class="icon mb-5" style="color: var(--accent-teal);">
+            <i class="fas fa-user-shield fa-3x"></i>
+          </div>
+          <h3 class="title is-4 mb-4">Verified Experts</h3>
+          <p class="is-size-6 hero-subtitle-soft mb-5">Connect with background-checked and highly qualified lawyers across various specializations, from corporate to criminal law.</p>
+          <a href="{{ url_for('lawyers') }}" class="button is-text px-0 has-text-weight-bold" style="color: var(--accent-teal);">
+            Find an expert <i class="fas fa-arrow-right ml-2 is-size-7"></i>
+          </a>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box h-100 p-6 hover-lift" style="border-radius: 20px;">
+          <div class="icon mb-5" style="color: var(--accent-amber);">
+            <i class="fas fa-calendar-check fa-3x"></i>
+          </div>
+          <h3 class="title is-4 mb-4">Case Tracking</h3>
+          <p class="is-size-6 hero-subtitle-soft mb-5">Book consultations and track your case progress in real-time through your dedicated dashboard with automated status updates.</p>
+          {% if not user %}
+            <a href="{{ url_for('register') }}" class="button is-text px-0 has-text-weight-bold" style="color: var(--accent-amber);">
+              Join for free <i class="fas fa-arrow-right ml-2 is-size-7"></i>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Specific Benefits -->
+  <div class="section-accent py-6 mb-6" style="border-radius: 30px; margin: 0 -20px;">
+    <div class="container px-4">
+        <div class="columns is-vcentered">
+            <div class="column is-5">
+                <h2 class="title is-2 mb-5" style="color: var(--primary);">Tailored for Your Needs</h2>
+                <div class="mb-5">
+                    <div class="is-flex mb-4">
+                        <div class="icon-circle is-small mr-4" style="background: var(--primary); color: white; flex-shrink: 0;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4 class="title is-5 mb-1">For Clients</h4>
+                            <p class="is-size-6 hero-subtitle-soft">Get legal advice from the comfort of your home. Search laws, find lawyers, and manage bookings easily.</p>
+                        </div>
+                    </div>
+                    <div class="is-flex mb-4">
+                        <div class="icon-circle is-small mr-4" style="background: var(--accent-teal); color: white; flex-shrink: 0;">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div>
+                            <h4 class="title is-5 mb-1">For Lawyers</h4>
+                            <p class="is-size-6 hero-subtitle-soft">Expand your reach and manage your client requests professionally with our specialized dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <a href="{{ url_for('register') }}" class="button is-primary is-medium hover-lift">Get Started Now</a>
+                </div>
+            </div>
+            <div class="column is-6 is-offset-1">
+                <div class="box p-0 overflow-hidden" style="border-radius: 20px; box-shadow: var(--shadow-lg);">
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Legal Platform" style="display: block; width: 100%;">
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="section px-0 mb-6 mt-6">
+    <div class="has-text-centered mb-6">
+      <p class="tag is-primary is-light mb-4">THE PROCESS</p>
+      <h2 class="title is-2" style="color: var(--primary);">How It Works</h2>
+      <p class="subtitle is-5 hero-subtitle-soft mx-auto" style="max-width: 600px;">Getting professional legal help is now simpler than ever before.</p>
+    </div>
+    <div class="columns is-variable is-8">
+      <div class="column is-3">
+        <div class="has-text-centered">
+          <div class="mb-5 is-flex is-justify-content-center">
+            <div class="icon-circle is-large" style="background: var(--primary); color: white; width: 80px; height: 80px; font-size: 2rem;">1</div>
+          </div>
+          <h4 class="title is-4 mb-3">Register</h4>
+          <p class="is-size-6 hero-subtitle-soft">Create your account as a client or legal professional in minutes.</p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="has-text-centered">
+          <div class="mb-5 is-flex is-justify-content-center">
+            <div class="icon-circle is-large" style="background: var(--accent-teal); color: white; width: 80px; height: 80px; font-size: 2rem;">2</div>
+          </div>
+          <h4 class="title is-4 mb-3">Explore</h4>
+          <p class="is-size-6 hero-subtitle-soft">Search our law library or browse our network of verified lawyers.</p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="has-text-centered">
+          <div class="mb-5 is-flex is-justify-content-center">
+            <div class="icon-circle is-large" style="background: var(--accent-amber); color: white; width: 80px; height: 80px; font-size: 2rem;">3</div>
+          </div>
+          <h4 class="title is-4 mb-3">Connect</h4>
+          <p class="is-size-6 hero-subtitle-soft">Book a consultation and discuss your case securely with experts.</p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="has-text-centered">
+          <div class="mb-5 is-flex is-justify-content-center">
+            <div class="icon-circle is-large" style="background: var(--accent-purple); color: white; width: 80px; height: 80px; font-size: 2rem;">4</div>
+          </div>
+          <h4 class="title is-4 mb-3">Resolve</h4>
+          <p class="is-size-6 hero-subtitle-soft">Track case progress and rate your experience after resolution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  {% if not user %}
+  <div class="box has-text-centered py-6 px-6 mt-6" style="background: linear-gradient(135deg, var(--primary), #303f9f); border-radius: 30px; position: relative; overflow: hidden; border: none;">
+    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+    <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+    
+    <div style="position: relative; z-index: 1;">
+        <h2 class="title is-2 has-text-white mb-4">Start Your Legal Journey Today</h2>
+        <p class="subtitle is-4 has-text-white opacity-75 mb-6">Join thousands of others who are managing their legal matters smarter and faster.</p>
+        <div class="buttons is-centered">
+            <a class="button is-white is-large px-6 hover-lift" href="{{ url_for('register') }}" style="color: var(--primary); border-radius: 12px;">Create Free Account</a>
+            <a class="button is-primary is-inverted is-outlined is-large px-6 hover-lift" href="{{ url_for('about') }}" style="border-radius: 12px;">Learn More</a>
+        </div>
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}
